@@ -1,31 +1,34 @@
-import { useState, useEffect } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { products } from '../data/products'
-import { Product } from '../types/Product'
-import PricingCalculator from '../components/PricingCalculator'
-import './ProductDetail.css'
+import { useState, useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { products } from '../data/products';
+import { Product } from '../types/Product';
+import PricingCalculator from '../components/PricingCalculator';
+import { useCart } from '../context/CartContext';
+import './ProductDetail.css';
 
 const ProductDetail = () => {
-  const { id } = useParams<{ id: string }>()
-  const [product, setProduct] = useState<Product | null>(null)
-  const [selectedColor, setSelectedColor] = useState<string>('')
-  const [selectedSize, setSelectedSize] = useState<string>('')
-  const [quantity, setQuantity] = useState<number>(1)
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const [product, setProduct] = useState<Product | null>(null);
+  const [selectedColor, setSelectedColor] = useState<string>('');
+  const [selectedSize, setSelectedSize] = useState<string>('');
+  const [quantity, setQuantity] = useState<number>(1);
+  const { addToCart, stockAlert } = useCart();
 
   useEffect(() => {
     if (id) {
-      const foundProduct = products.find(p => p.id === parseInt(id))
-      setProduct(foundProduct || null)
-      
+      const foundProduct = products.find((p) => p.id === parseInt(id));
+      setProduct(foundProduct || null);
+
       // Set default selections
       if (foundProduct?.colors && foundProduct.colors.length > 0) {
-        setSelectedColor(foundProduct.colors[0])
+        setSelectedColor(foundProduct.colors[0]);
       }
       if (foundProduct?.sizes && foundProduct.sizes.length > 0) {
-        setSelectedSize(foundProduct.sizes[0])
+        setSelectedSize(foundProduct.sizes[0]);
       }
     }
-  }, [id])
+  }, [id]);
 
   // Handle loading state
   if (!product) {
@@ -34,25 +37,29 @@ const ProductDetail = () => {
         <div className="product-not-found">
           <span className="material-icons">error_outline</span>
           <h2 className="h2">Producto no encontrado</h2>
-          <p className="p1">El producto que buscas no existe o ha sido eliminado.</p>
+          <p className="p1">
+            El producto que buscas no existe o ha sido eliminado.
+          </p>
           <Link to="/" className="btn btn-primary cta1">
             <span className="material-icons">arrow_back</span>
             Volver al catálogo
           </Link>
         </div>
       </div>
-    )
+    );
   }
 
   // Validate product status
-  const canAddToCart = product.status === 'active' && product.stock > 0
+  const canAddToCart = product.status === 'active' && product.stock > 0;
 
   return (
     <div className="product-detail-page">
       <div className="container">
         {/* Breadcrumb */}
         <nav className="breadcrumb">
-          <Link to="/" className="breadcrumb-link l1">Catálogo</Link>
+          <Link to="/" className="breadcrumb-link l1">
+            Catálogo
+          </Link>
           <span className="breadcrumb-separator l1">/</span>
           <span className="breadcrumb-current l1">{product.name}</span>
         </nav>
@@ -65,10 +72,10 @@ const ProductDetail = () => {
                 <span className="material-icons">image</span>
               </div>
             </div>
-            
+
             {/* Bug: thumbnails don't work */}
             <div className="image-thumbnails">
-              {[1, 2, 3].map(i => (
+              {[1, 2, 3].map((i) => (
                 <div key={i} className="thumbnail">
                   <span className="material-icons">image</span>
                 </div>
@@ -81,15 +88,21 @@ const ProductDetail = () => {
             <div className="product-header">
               <h1 className="product-title h2">{product.name}</h1>
               <p className="product-sku p1">SKU: {product.sku}</p>
-              
+
               {/* Status */}
               <div className="product-status">
                 {product.status === 'active' ? (
-                  <span className="status-badge status-active l1">✓ Disponible</span>
+                  <span className="status-badge status-active l1">
+                    ✓ Disponible
+                  </span>
                 ) : product.status === 'pending' ? (
-                  <span className="status-badge status-pending l1">⏳ Pendiente</span>
+                  <span className="status-badge status-pending l1">
+                    ⏳ Pendiente
+                  </span>
                 ) : (
-                  <span className="status-badge status-inactive l1">❌ No disponible</span>
+                  <span className="status-badge status-inactive l1">
+                    ❌ No disponible
+                  </span>
                 )}
               </div>
             </div>
@@ -122,10 +135,12 @@ const ProductDetail = () => {
               <div className="selection-group">
                 <h3 className="selection-title p1-medium">Color disponibles</h3>
                 <div className="color-options">
-                  {product.colors.map(color => (
+                  {product.colors.map((color) => (
                     <button
                       key={color}
-                      className={`color-option ${selectedColor === color ? 'selected' : ''}`}
+                      className={`color-option ${
+                        selectedColor === color ? 'selected' : ''
+                      }`}
                       onClick={() => setSelectedColor(color)}
                     >
                       <div className="color-preview"></div>
@@ -139,12 +154,16 @@ const ProductDetail = () => {
             {/* Size Selection */}
             {product.sizes && product.sizes.length > 0 && (
               <div className="selection-group">
-                <h3 className="selection-title p1-medium">Tallas disponibles</h3>
+                <h3 className="selection-title p1-medium">
+                  Tallas disponibles
+                </h3>
                 <div className="size-options">
-                  {product.sizes.map(size => (
+                  {product.sizes.map((size) => (
                     <button
                       key={size}
-                      className={`size-option ${selectedSize === size ? 'selected' : ''}`}
+                      className={`size-option ${
+                        selectedSize === size ? 'selected' : ''
+                      }`}
                       onClick={() => setSelectedSize(size)}
                     >
                       <span className="l1">{size}</span>
@@ -159,57 +178,92 @@ const ProductDetail = () => {
               <div className="quantity-selector">
                 <label className="quantity-label l1">Cantidad:</label>
                 <div className="quantity-controls">
-                  <button 
+                  <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="quantity-btn"
                   >
                     <span className="material-icons">remove</span>
                   </button>
-                  <input 
-                    type="number" 
-                    value={quantity} 
-                    onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+                  <input
+                    type="number"
+                    value={quantity}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value) || 1;
+                      // Limitar la cantidad al stock disponible
+                      setQuantity(Math.min(product.stock, Math.max(1, val)));
+                    }}
                     className="quantity-input"
-                    min="1"
+                    min={1}
+                    max={product.stock}
                   />
-                  <button 
-                    onClick={() => setQuantity(quantity + 1)}
+                  <button
+                    onClick={() =>
+                      setQuantity(Math.min(product.stock, quantity + 1))
+                    }
                     className="quantity-btn"
                   >
                     <span className="material-icons">add</span>
                   </button>
                 </div>
+
+                {/* Mostrar stock disponible */}
+                <p className="p1 l1 stock-info">
+                  Stock disponible: {product.stock}
+                </p>
               </div>
 
               <div className="action-buttons">
-                <button 
-                  className={`btn btn-primary cta1 ${!canAddToCart ? 'disabled' : ''}`}
+                <button
+                  className={`btn btn-primary cta1 ${
+                    !canAddToCart ? 'disabled' : ''
+                  }`}
                   disabled={!canAddToCart}
-                  onClick={() => alert('Función de agregar al carrito por implementar')}
+                  onClick={() => {
+                    if (product) {
+                      addToCart(
+                        {
+                          ...product,
+                          selectedColor,
+                          selectedSize,
+                          unitPrice: product.basePrice,
+                        },
+                        quantity,
+                      );
+                    }
+                  }}
                 >
                   <span className="material-icons">shopping_cart</span>
                   {canAddToCart ? 'Agregar al carrito' : 'No disponible'}
                 </button>
-                
-                <button 
-                  className="btn btn-secondary cta1"
-                  onClick={() => alert('Función de cotización por implementar')}
+
+                <button
+                  className="btn btn-primary cta1"
+                  onClick={() => navigate(`/quotation/${product.id}`)}
                 >
                   <span className="material-icons">calculate</span>
                   Solicitar cotización
                 </button>
               </div>
+              {stockAlert && (
+                <div className="stock-alert">
+                  ⚠️ Has alcanzado el stock máximo disponible de este producto.
+                </div>
+              )}
             </div>
           </div>
         </div>
 
         {/* Pricing Calculator */}
         <div className="pricing-section">
-          <PricingCalculator product={product} />
+          <PricingCalculator
+            product={product}
+            selectedColor={selectedColor}
+            selectedSize={selectedSize}
+          />
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ProductDetail
+export default ProductDetail;

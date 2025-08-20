@@ -29,10 +29,11 @@ npm run dev
 Eres el desarrollador frontend de **SWAG Chile** y necesitas completar un catálogo de productos para el lanzamiento. El diseño está implementado, pero hay **bugs que corregir** y **funcionalidades que completar**.
 
 ### **Lo que YA está funcionando:**
+
 ✅ Estructura básica del proyecto  
 ✅ Diseño y estilos CSS  
 ✅ Navegación entre páginas  
-✅ Datos de productos mock  
+✅ Datos de productos mock
 
 ### **Lo que NECESITAS hacer:**
 
@@ -54,16 +55,19 @@ Encuentra y corrige estos 8 bugs críticos:
 Implementa estas 4 funcionalidades clave:
 
 1. **Carrito de Compras:**
+
    - Agregar productos al carrito
    - Mostrar contador de items en el header
    - Persistir carrito en localStorage
 
 2. **Filtros Avanzados:**
+
    - Filtro por proveedor
    - Filtro por rango de precios
    - Limpiar todos los filtros
 
 3. **Simulador de Cotización:**
+
    - Formulario con datos de empresa
    - Cálculo de precio final con descuentos
    - Generar resumen en formato exportable
@@ -78,21 +82,21 @@ Implementa estas 4 funcionalidades clave:
 Sorpréndenos con mejoras que creas importantes:
 
 - **Performance:** Optimizaciones que consideres necesarias
-- **Accesibilidad:** Mejoras para usuarios con discapacidades  
+- **Accesibilidad:** Mejoras para usuarios con discapacidades
 - **Mobile:** Optimizaciones para dispositivos móviles
 - **Funcionalidades extra:** Lo que creas que falta para una mejor experiencia
-
----
 
 ## 📊 Cómo te Evaluamos
 
 ### **Sistema de Puntos:**
+
 - 🐛 **Bugs corregidos:** 5 puntos cada uno (max 40 pts)
-- 🛠️ **Funcionalidades:** 10 puntos cada una (max 40 pts)  
+- 🛠️ **Funcionalidades:** 10 puntos cada una (max 40 pts)
 - 🎨 **Creatividad:** Hasta 20 puntos extra
 - ⚡ **Velocidad:** Bonus por completarlo en la ventana de tiempo asignada
 
 ### **Criterios de Evaluación:**
+
 1. **Funcionamiento:** ¿La aplicación corre sin errores?
 2. **Calidad del código:** ¿Es limpio y mantenible?
 3. **Solución de problemas:** ¿Detectaste y solucionaste los bugs?
@@ -105,6 +109,7 @@ Sorpréndenos con mejoras que creas importantes:
 ## 🎯 Consejos para el Éxito
 
 ### **⚡ Para máximo puntaje:**
+
 - **Lee TODO este README** antes de empezar a codear
 - **Prioriza los bugs** antes que las funcionalidades nuevas
 - **Testea cada cambio** para asegurar que funciona
@@ -112,18 +117,21 @@ Sorpréndenos con mejoras que creas importantes:
 - **Haz commits descriptivos** para mostrar tu proceso
 
 ### **🔍 Pistas para encontrar bugs:**
+
 - Revisa `src/data/products.ts` - hay inconsistencias de datos
 - Los filtros en `ProductList.tsx` tienen lógica incorrecta
 - La calculadora en `PricingCalculator.tsx` no calcula bien
 - Algunos estados de producto no se manejan correctamente
 
 ### **💡 Ideas para funcionalidades:**
+
 - El carrito puede ser un contexto de React
 - Los filtros pueden usar URL params para compartir links
 - Las cotizaciones pueden generar un PDF o enviar email
 - Los loading states mejoran mucho la percepción de velocidad
 
 ### **⚠️ Lo que NO tienes que hacer:**
+
 - ❌ No cambies la estructura de carpetas principal
 - ❌ No instales librerías pesadas innecesarias
 - ❌ No reescribas todo desde cero
@@ -136,6 +144,7 @@ Sorpréndenos con mejoras que creas importantes:
 ### **Cuando termines:**
 
 1. **Asegúrate que todo funciona:**
+
    ```bash
    npm run build
    npm run preview
@@ -146,12 +155,13 @@ Sorpréndenos con mejoras que creas importantes:
 3. **Despliega en Vercel/Netlify** (recomendado)
 
 4. **Envía tu solución automáticamente:**
-   
+
    ## 🎯 **[ENVIAR CHALLENGE →](https://swag-challenge-form.vercel.app)**
-   
+
    ⚠️ **IMPORTANTE:** Usa el formulario oficial arriba para enviar tu solución.
-   
+
    **Información requerida:**
+
    - 🔗 URL de tu repositorio GitHub (fork con tu solución)
    - 🚀 URL de la aplicación desplegada (opcional)
    - 👤 Tu nombre completo
@@ -176,7 +186,7 @@ Sorpréndenos con mejoras que creas importantes:
 
 ## 🎮 Ready? ¡Let's Code!
 
-**Recuerda:** Buscamos desarrolladores que puedan **resolver problemas reales** bajo presión, **entregar resultados rápidos** y **pensar como usuarios**. 
+**Recuerda:** Buscamos desarrolladores que puedan **resolver problemas reales** bajo presión, **entregar resultados rápidos** y **pensar como usuarios**.
 
 **¡Demuéstranos de qué estás hecho! 🚀**
 
@@ -196,6 +206,7 @@ Es una prueba diseñada exclusivamente para este proceso. El objetivo es que dem
 Valoramos y respetamos tu tiempo y trabajo. El código que desarrolles será revisado únicamente con fines de evaluación y bajo ninguna circunstancia se utilizará en nuestro producto final.
 
 **Flujo del proceso:**
+
 - Envías tu solución.
 - Nuestro sistema la evalúa de forma automática y te envía un correo con tu puntaje.
 - Si tu puntaje es excepcional, te contactaremos para agendar una entrevista por video.
