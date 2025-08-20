@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import ProductCard from '../components/ProductCard';
 import ProductFilters from '../components/ProductFilters';
-import QuotationModal from '../components/QuotationForm';
 import { products as allProducts } from '../data/products';
 import { Product } from '../types/Product';
 import './ProductList.css';
